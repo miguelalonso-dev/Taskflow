@@ -1,106 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- Configuración básica de la página -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TaskFlow: aplicación para gestionar tus tareas">
   <title>TaskFlow · Gestor de tareas</title>
-  <link rel="stylesheet" href="styles.css">
+
+  <!-- Tailwind CSS (versión para navegador) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Nuestras VARIABLES CSS, ahora como tema de Tailwind.
+       Cada --color-xxx crea clases como bg-xxx, text-xxx, border-xxx -->
+  <style type="text/tailwindcss">
+    @theme {
+      --color-primario: #6366f1;
+      --color-primario-oscuro: #4f46e5;
+      --color-fondo: #f1f5f9;
+      --color-texto: #1e293b;
+      --color-suave: #64748b;
+      --color-borde: #e2e8f0;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-fondo text-texto font-sans leading-normal">
 
   <!-- CABECERA -->
-  <header class="cabecera">
-    <h1>✅ TaskFlow</h1>
-    <p>Organiza tus tareas de forma sencilla</p>
+  <header class="bg-linear-to-br from-primario to-primario-oscuro text-white text-center px-4 py-8">
+    <h1 class="text-4xl font-bold">✅ TaskFlow</h1>
+    <p class="mt-2 opacity-90">Organiza tus tareas de forma sencilla</p>
   </header>
 
-  <div class="contenedor">
+  <!-- CONTENEDOR: columna en móvil, fila a partir de md (768px) -->
+  <div class="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-start gap-6 px-4 py-6 md:p-8">
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main class="principal">
+    <main class="flex flex-col gap-6 flex-1">
 
       <!-- Formulario para añadir tareas -->
-      <section class="tarjeta" aria-labelledby="titulo-nueva">
-        <h2 id="titulo-nueva">Nueva tarea</h2>
+      <section class="bg-white rounded-xl shadow-md p-6" aria-labelledby="titulo-nueva">
+        <h2 id="titulo-nueva" class="text-xl font-bold mb-4">Nueva tarea</h2>
 
-        <form id="form-tarea" class="formulario">
-          <div class="campo">
-            <label for="input-tarea">Descripción</label>
+        <form id="form-tarea" class="flex flex-wrap items-end gap-4">
+          <div class="flex flex-col gap-1 flex-[1_1_200px]">
+            <label for="input-tarea" class="text-sm font-semibold">Descripción</label>
             <input type="text" id="input-tarea" name="tarea"
-                   placeholder="Ej: Estudiar Flexbox" required maxlength="100">
+                   placeholder="Ej: Estudiar Flexbox" required maxlength="100"
+                   class="p-3 border-2 border-borde rounded-lg focus:outline-none focus:border-primario transition-colors">
           </div>
 
-          <div class="campo">
-            <label for="select-prioridad">Prioridad</label>
-            <select id="select-prioridad" name="prioridad">
+          <div class="flex flex-col gap-1 flex-[1_1_200px]">
+            <label for="select-prioridad" class="text-sm font-semibold">Prioridad</label>
+            <select id="select-prioridad" name="prioridad"
+                    class="p-3 border-2 border-borde rounded-lg bg-white focus:outline-none focus:border-primario transition-colors">
               <option value="baja">Baja</option>
               <option value="media" selected>Media</option>
               <option value="alta">Alta</option>
             </select>
           </div>
 
-          <button type="submit" id="btn-anadir">Añadir tarea</button>
+          <button type="submit" id="btn-anadir"
+                  class="bg-primario hover:bg-primario-oscuro active:scale-95 text-white font-semibold rounded-lg px-6 py-3 transition cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primario">
+            Añadir tarea
+          </button>
         </form>
       </section>
 
       <!-- Lista de tareas -->
-      <section class="tarjeta" aria-labelledby="titulo-lista">
-        <h2 id="titulo-lista">Mis tareas</h2>
+      <section class="bg-white rounded-xl shadow-md p-6" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista" class="text-xl font-bold mb-4">Mis tareas</h2>
 
-        <!-- Filtros -->
-        <div class="filtros" role="group" aria-label="Filtrar tareas">
-          <button type="button" class="filtro activo" data-filtro="todas" aria-pressed="true">Todas</button>
-          <button type="button" class="filtro" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
-          <button type="button" class="filtro" data-filtro="completadas" aria-pressed="false">Completadas</button>
+        <!-- Filtros: el activo se marca con aria-pressed="true" -->
+        <div class="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filtrar tareas">
+          <button type="button" class="filtro px-4 py-1.5 rounded-full text-sm font-semibold bg-fondo text-suave border-2 border-transparent hover:border-primario hover:text-primario aria-pressed:bg-primario aria-pressed:text-white transition cursor-pointer" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="filtro px-4 py-1.5 rounded-full text-sm font-semibold bg-fondo text-suave border-2 border-transparent hover:border-primario hover:text-primario aria-pressed:bg-primario aria-pressed:text-white transition cursor-pointer" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+          <button type="button" class="filtro px-4 py-1.5 rounded-full text-sm font-semibold bg-fondo text-suave border-2 border-transparent hover:border-primario hover:text-primario aria-pressed:bg-primario aria-pressed:text-white transition cursor-pointer" data-filtro="completadas" aria-pressed="false">Completadas</button>
         </div>
 
-        <!-- Aquí JavaScript insertará las tareas -->
-        <ul id="lista-tareas" class="lista" aria-live="polite"></ul>
+        <ul id="lista-tareas" class="flex flex-col gap-2" aria-live="polite"></ul>
 
-        <p id="mensaje-vacio" class="vacio">No hay tareas todavía. ¡Añade la primera! 🚀</p>
+        <p id="mensaje-vacio" class="text-center text-suave py-6">No hay tareas todavía. ¡Añade la primera! 🚀</p>
       </section>
     </main>
 
     <!-- PANEL LATERAL DE ESTADÍSTICAS -->
-    <aside class="tarjeta estadisticas" aria-labelledby="titulo-stats">
-      <h2 id="titulo-stats">Estadísticas</h2>
-      <dl>
-        <div class="stat">
-          <dt>Total</dt>
-          <dd id="stat-total">0</dd>
+    <aside class="bg-white rounded-xl shadow-md p-6 md:w-72 md:shrink-0 md:sticky md:top-4" aria-labelledby="titulo-stats">
+      <h2 id="titulo-stats" class="text-xl font-bold mb-4">Estadísticas</h2>
+      <dl class="flex flex-col gap-2.5 mb-4">
+        <div class="flex justify-between pb-2.5 border-b border-borde">
+          <dt class="text-suave">Total</dt>
+          <dd id="stat-total" class="font-bold text-lg">0</dd>
         </div>
-        <div class="stat">
-          <dt>Pendientes</dt>
-          <dd id="stat-pendientes">0</dd>
+        <div class="flex justify-between pb-2.5 border-b border-borde">
+          <dt class="text-suave">Pendientes</dt>
+          <dd id="stat-pendientes" class="font-bold text-lg">0</dd>
         </div>
-        <div class="stat">
-          <dt>Completadas</dt>
-          <dd id="stat-completadas">0</dd>
+        <div class="flex justify-between pb-2.5 border-b border-borde">
+          <dt class="text-suave">Completadas</dt>
+          <dd id="stat-completadas" class="font-bold text-lg">0</dd>
         </div>
-        <div class="stat">
-          <dt>Progreso</dt>
-          <dd id="stat-progreso">0%</dd>
+        <div class="flex justify-between pb-2.5 border-b border-borde">
+          <dt class="text-suave">Progreso</dt>
+          <dd id="stat-progreso" class="font-bold text-lg">0%</dd>
         </div>
       </dl>
-      <progress id="barra-progreso" value="0" max="100" aria-label="Progreso de tareas completadas"></progress>
+      <progress id="barra-progreso" value="0" max="100" class="w-full h-3 accent-primario"
+                aria-label="Progreso de tareas completadas"></progress>
     </aside>
 
   </div>
 
   <!-- PIE DE PÁGINA -->
-  <footer class="pie">
+  <footer class="text-center text-suave text-sm p-6">
     <p>Hecho por Miguel Ángel Alonso Mingorance · Bootcamp Corner Estudios</p>
   </footer>
 
-  <!-- PLANTILLA de una tarea: no se ve en la página, JavaScript la copia por cada tarea -->
+  <!-- PLANTILLA de una tarea.
+       data-completada="true" en el <li> tacha el texto (group-data-...)
+       data-prioridad="alta|media|baja" en la etiqueta cambia su color -->
   <template id="plantilla-tarea">
-    <li class="tarea">
-      <input type="checkbox" class="tarea-check" aria-label="Marcar como completada">
-      <span class="tarea-texto"></span>
-      <span class="tarea-prioridad"></span>
-      <button type="button" class="tarea-eliminar" aria-label="Eliminar tarea">🗑️</button>
+    <li class="group flex items-center gap-3 px-4 py-3 border-2 border-borde rounded-lg hover:border-primario data-[completada=true]:bg-fondo transition-colors">
+      <input type="checkbox" class="tarea-check size-5 accent-primario cursor-pointer" aria-label="Marcar como completada">
+      <span class="tarea-texto flex-1 break-words group-data-[completada=true]:line-through group-data-[completada=true]:text-suave"></span>
+      <span class="tarea-prioridad text-xs font-bold uppercase px-2.5 py-0.5 rounded-full text-white data-[prioridad=alta]:bg-red-500 data-[prioridad=media]:bg-amber-500 data-[prioridad=baja]:bg-green-500"></span>
+      <button type="button" class="tarea-eliminar p-1 rounded-md opacity-60 hover:opacity-100 hover:bg-red-100 transition cursor-pointer" aria-label="Eliminar tarea">🗑️</button>
     </li>
   </template>
 
