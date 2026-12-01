@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica de la página -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow: aplicación para gestionar tus tareas">
+  <title>TaskFlow · Gestor de tareas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="cabecera">
+    <h1>✅ TaskFlow</h1>
+    <p>Organiza tus tareas de forma sencilla</p>
+  </header>
+
+  <div class="contenedor">
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="principal">
+
+      <!-- Formulario para añadir tareas -->
+      <section class="tarjeta" aria-labelledby="titulo-nueva">
+        <h2 id="titulo-nueva">Nueva tarea</h2>
+
+        <form id="form-tarea" class="formulario">
+          <div class="campo">
+            <label for="input-tarea">Descripción</label>
+            <input type="text" id="input-tarea" name="tarea"
+                   placeholder="Ej: Estudiar Flexbox" required maxlength="100">
+          </div>
+
+          <div class="campo">
+            <label for="select-prioridad">Prioridad</label>
+            <select id="select-prioridad" name="prioridad">
+              <option value="baja">Baja</option>
+              <option value="media" selected>Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btn-anadir">Añadir tarea</button>
+        </form>
+      </section>
+
+      <!-- Lista de tareas -->
+      <section class="tarjeta" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista">Mis tareas</h2>
+
+        <!-- Filtros -->
+        <div class="filtros" role="group" aria-label="Filtrar tareas">
+          <button type="button" class="filtro activo" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="filtro" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+          <button type="button" class="filtro" data-filtro="completadas" aria-pressed="false">Completadas</button>
+        </div>
+
+        <!-- Aquí JavaScript insertará las tareas -->
+        <ul id="lista-tareas" class="lista" aria-live="polite"></ul>
+
+        <p id="mensaje-vacio" class="vacio">No hay tareas todavía. ¡Añade la primera! 🚀</p>
+      </section>
+    </main>
+
+    <!-- PANEL LATERAL DE ESTADÍSTICAS -->
+    <aside class="tarjeta estadisticas" aria-labelledby="titulo-stats">
+      <h2 id="titulo-stats">Estadísticas</h2>
+      <dl>
+        <div class="stat">
+          <dt>Total</dt>
+          <dd id="stat-total">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Pendientes</dt>
+          <dd id="stat-pendientes">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Completadas</dt>
+          <dd id="stat-completadas">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Progreso</dt>
+          <dd id="stat-progreso">0%</dd>
+        </div>
+      </dl>
+      <progress id="barra-progreso" value="0" max="100" aria-label="Progreso de tareas completadas"></progress>
+    </aside>
+
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <p>Hecho por Miguel Ángel Alonso Mingorance · Bootcamp Corner Estudios</p>
+  </footer>
+
+  <!-- PLANTILLA de una tarea: no se ve en la página, JavaScript la copia por cada tarea -->
+  <template id="plantilla-tarea">
+    <li class="tarea">
+      <input type="checkbox" class="tarea-check" aria-label="Marcar como completada">
+      <span class="tarea-texto"></span>
+      <span class="tarea-prioridad"></span>
+      <button type="button" class="tarea-eliminar" aria-label="Eliminar tarea">🗑️</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
