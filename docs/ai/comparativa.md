@@ -14,9 +14,7 @@ Ponme un ejemplo corto.
 
 **Claude:** me explicó que en vez de poner un `addEventListener` a cada botón de borrar, pones uno solo en el `<ul>` y miras con `event.target` qué se ha pulsado. Lo bueno que me remarcó es que así funciona también con las tareas que se añaden después, sin tener que volver a enganchar eventos cada vez que repintas la lista. El ejemplo usaba `closest('li')` y un `data-id`, que es justo lo que me hacía falta.
 
-**ChatGPT:**
-
-> TODO: pegar aquí un resumen de lo que respondió ChatGPT
+**ChatGPT:** también usó un solo `addEventListener` en el `<ul>` con `event.target`, pero la explicación fue más visual: puso un dibujo de cómo sube el clic desde el botón hasta la lista y una mini demo donde podías borrar tareas y ver que funcionaba. Explicó el código línea a línea (`matches`, `closest`, `remove`), cosa que para entenderlo desde cero me ayudó bastante. El ejemplo era más simple que el de Claude, solo con el botón de eliminar, y al final me sugirió usar `data-action` para añadir editar y completar.
 
 **Segundo concepto que pregunté:** diferencia entre `localStorage` y `sessionStorage`. Los dos lo explicaron bien. Claude añadió que solo guardan strings y que por eso hay que usar `JSON.stringify`, cosa que me vino bien para la prueba 2.
 
@@ -51,58 +49,4 @@ los fallos.
 
 **Claude:** encontró los dos. Lo que más me gustó es que se dio cuenta de que el error del `<=` salta antes que el otro, así que si solo arreglas el bucle sigues teniendo el problema de la asignación y la función devuelve 0 sin dar error, que es peor porque no te enteras. Al final me propuso `tareas.filter(t => !t.completada).length`.
 
-**ChatGPT:**
-
-> TODO: ¿encontró los dos fallos? ¿cambió algo más?
-
-Segundo código con fallo:
-
-```js
-localStorage.setItem('tareas', tareas);
-const guardadas = localStorage.getItem('tareas');
-guardadas.forEach(t => pintarTarea(t));
-```
-
-Aquí se guarda `"[object Object],[object Object]"` y luego `forEach` no existe en un string. Claude lo vio a la primera y me puso el `JSON.stringify` / `JSON.parse` con un `?? '[]'` por si no hay nada guardado.
-
-> TODO: respuesta de ChatGPT
-
-## Prueba 3: generar funciones desde lenguaje natural
-
-**Prompt:**
-
-```
-Hazme una función en JavaScript que ordene las tareas por fecha límite.
-Las tareas tienen la forma { id, titulo, completada, fechaLimite } y fechaLimite
-puede ser null. Las que no tienen fecha van al final. No quiero que modifique
-el array original.
-```
-
-**Claude:**
-
-```js
-function ordenarPorFecha(tareas) {
-  return [...tareas].sort((a, b) => {
-    if (!a.fechaLimite) return 1;
-    if (!b.fechaLimite) return -1;
-    return new Date(a.fechaLimite) - new Date(b.fechaLimite);
-  });
-}
-```
-
-Funcionaba, pero probándolo vi que si las dos tareas no tienen fecha devuelve 1 igualmente, y eso no es del todo correcto para `sort`. Se lo dije y lo corrigió añadiendo `if (!a.fechaLimite && !b.fechaLimite) return 0;` al principio. O sea, bien, pero hay que revisarlo.
-
-**ChatGPT:**
-
-> TODO: pegar el código y si tuvo el mismo fallo
-
-## Conclusiones
-
-| | ChatGPT | Claude |
-|---|---|---|
-| Explicar conceptos | TODO | Claro, con ejemplos pegados a mi caso |
-| Encontrar bugs | TODO | Encontró todos y explicó el orden en que fallan |
-| Generar código | TODO | Bien, con un caso raro que tuve que señalar yo |
-| Lo que más me gustó | TODO | Que respeta lo que le pides (si dices "no la reescribas", no lo hace) |
-
-Lo que saco de aquí es que las dos sirven para lo básico y que lo importante es cómo pregunto. Cuando doy contexto (que es una app de tareas, cómo son los objetos, qué no quiero) las respuestas mejoran mucho. Y en ningún caso me fío del código sin probarlo antes.
+**ChatGPT:** también encontró los dos. Lo explicó muy visual, con una tabla de los índices del array donde se ve que la posición 3 no existe y otra con la diferencia entre `=`, `==` y `===`. Puso una demo para marcar tareas y ver el contador, pero tenía un fallo: en el resultado salía el texto `{done.filter(d=>!d).length}` en vez del número. O
