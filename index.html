@@ -3,147 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TaskFlow: aplicación para gestionar tus tareas">
-  <title>TaskFlow · Gestor de tareas</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✅%3C/text%3E%3C/svg%3E">
-
-  <!-- Tipografía Atkinson Hyperlegible (Google Fonts): cada letra es inconfundible -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS (versión para navegador) -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-  <!-- Variables CSS como tema de Tailwind + animación propia -->
-  <style type="text/tailwindcss">
-    @theme {
-      --color-primario: #6366f1;
-      --color-primario-oscuro: #4f46e5;
-      --color-fondo: #f1f5f9;
-      --color-texto: #1e293b;
-      --color-suave: #64748b;
-      --color-borde: #e2e8f0;
-      --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-      --animate-aparecer: aparecer 0.3s ease-out;
-      @keyframes aparecer {
-        from { opacity: 0; transform: translateY(-8px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-    }
-  </style>
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-fondo text-texto font-sans leading-normal">
+<body>
+  <main class="app">
+    <h1>TaskFlow</h1>
 
-  <!-- Enlace para saltar al formulario: solo aparece al navegar con Tab -->
-  <a href="#input-tarea"
-     class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:bg-white focus:text-primario focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-md">
-    Saltar al formulario
-  </a>
+    <form id="taskForm" class="form" novalidate>
+      <input id="taskInput" type="text" placeholder="¿Qué tienes que hacer?" maxlength="120" autocomplete="off">
+      <button type="submit">Añadir</button>
+    </form>
+    <p id="errorMsg" class="error" role="alert" hidden></p>
 
-  <!-- CABECERA -->
-  <header class="bg-linear-to-br from-primario to-primario-oscuro text-white text-center px-4 py-8">
-    <h1 class="text-4xl font-bold">✅ TaskFlow</h1>
-    <p class="mt-2 opacity-90">Organiza tus tareas de forma sencilla</p>
-  </header>
-
-  <div class="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-start gap-6 px-4 py-6 md:p-8">
-
-    <main class="flex flex-col gap-6 flex-1">
-
-      <!-- Formulario -->
-      <section class="bg-white rounded-xl shadow-md p-6" aria-labelledby="titulo-nueva">
-        <h2 id="titulo-nueva" class="text-xl font-bold mb-4">Nueva tarea</h2>
-
-        <form id="form-tarea" class="flex flex-wrap items-end gap-4">
-          <div class="flex flex-col gap-1 flex-[1_1_200px]">
-            <label for="input-tarea" class="text-sm font-semibold">Descripción</label>
-            <input type="text" id="input-tarea" name="tarea"
-                   placeholder="Ej: Estudiar Flexbox" required maxlength="100"
-                   class="p-3 border-2 border-borde rounded-lg focus:outline-none focus:border-primario transition-colors">
-          </div>
-
-          <div class="flex flex-col gap-1 flex-[1_1_200px]">
-            <label for="select-prioridad" class="text-sm font-semibold">Prioridad</label>
-            <select id="select-prioridad" name="prioridad"
-                    class="p-3 border-2 border-borde rounded-lg bg-white focus:outline-none focus:border-primario transition-colors">
-              <option value="baja">Baja</option>
-              <option value="media" selected>Media</option>
-              <option value="alta">Alta</option>
-            </select>
-          </div>
-
-          <button type="submit" id="btn-anadir"
-                  class="bg-primario hover:bg-primario-oscuro active:scale-95 text-white font-semibold rounded-lg px-6 py-3 transition cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primario">
-            Añadir tarea
-          </button>
-        </form>
-      </section>
-            <!-- Lista de tareas -->
-      <section class="bg-white rounded-xl shadow-md p-6" aria-labelledby="titulo-lista">
-        <h2 id="titulo-lista" class="text-xl font-bold mb-4">Mis tareas</h2>
-
-        <div class="flex flex-wrap gap-2 mb-4" role="group" aria-label="Filtrar tareas">
-          <button type="button" class="filtro px-4 py-1.5 rounded-full text-sm font-semibold bg-fondo text-suave border-2 border-transparent hover:border-primario hover:text-primario aria-pressed:bg-primario aria-pressed:text-white transition cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primario" data-filtro="todas" aria-pressed="true">Todas</button>
-          <button type="button" class="filtro px-4 py-1.5 rounded-full text-sm font-semibold bg-fondo text-suave border-2 border-transparent hover:border-primario hover:text-primario aria-pressed:bg-primario aria-pressed:text-white transition cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primario" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
-          <button type="button" class="filtro px-4 py-1.5 rounded-full text-sm font-semibold bg-fondo text-suave border-2 border-transparent hover:border-primario hover:text-primario aria-pressed:bg-primario aria-pressed:text-white transition cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primario" data-filtro="completadas" aria-pressed="false">Completadas</button>
-        </div>
-
-        <ul id="lista-tareas" class="flex flex-col gap-2"></ul>
-
-        <p id="mensaje-vacio" class="text-center text-suave py-6">No hay tareas todavía. ¡Añade la primera! 🚀</p>
-
-        <!-- Avisos para lectores de pantalla (invisible) -->
-        <p id="anuncio" class="sr-only" role="status" aria-live="polite"></p>
-      </section>
-    </main>
-
-    <!-- ESTADÍSTICAS -->
-    <aside class="bg-white rounded-xl shadow-md p-6 md:w-72 md:shrink-0 md:sticky md:top-4" aria-labelledby="titulo-stats">
-      <h2 id="titulo-stats" class="text-xl font-bold mb-4">Estadísticas</h2>
-      <dl class="flex flex-col gap-2.5 mb-4">
-        <div class="flex justify-between pb-2.5 border-b border-borde">
-          <dt class="text-suave">Total</dt>
-          <dd id="stat-total" class="font-bold text-lg">0</dd>
-        </div>
-        <div class="flex justify-between pb-2.5 border-b border-borde">
-          <dt class="text-suave">Pendientes</dt>
-          <dd id="stat-pendientes" class="font-bold text-lg">0</dd>
-        </div>
-        <div class="flex justify-between pb-2.5 border-b border-borde">
-          <dt class="text-suave">Completadas</dt>
-          <dd id="stat-completadas" class="font-bold text-lg">0</dd>
-        </div>
-        <div class="flex justify-between pb-2.5 border-b border-borde">
-          <dt class="text-suave">Progreso</dt>
-          <dd id="stat-progreso" class="font-bold text-lg">0%</dd>
-        </div>
-      </dl>
-
-      <!-- Barra de progreso accesible -->
-      <div id="contenedor-progreso" class="h-3 w-full bg-borde rounded-full overflow-hidden"
-           role="progressbar" aria-label="Progreso de tareas completadas"
-           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div id="barra-progreso" class="h-full w-0 bg-primario rounded-full transition-all duration-500 motion-reduce:transition-none"></div>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Buscar tareas..." aria-label="Buscar tareas">
+      <div class="filters" role="group" aria-label="Filtrar tareas">
+        <button type="button" data-filter="all">Todas</button>
+        <button type="button" data-filter="pending">Pendientes</button>
+        <button type="button" data-filter="done">Completadas</button>
       </div>
-    </aside>
+    </div>
 
-  </div>
+    <ul id="taskList" class="list"></ul>
 
-  <footer class="text-center text-suave text-base tracking-wide p-6">
-    <p>Hecho por Miguel Ángel Alonso Mingorance · Bootcamp Corner Estudios</p>
-  </footer>
-
-  <!-- PLANTILLA de una tarea -->
-  <template id="plantilla-tarea">
-    <li class="group flex items-center gap-3 px-4 py-3 border-2 border-borde rounded-lg hover:border-primario data-[completada=true]:bg-fondo data-[nueva=true]:animate-aparecer motion-reduce:animate-none transition-colors">
-      <input type="checkbox" class="tarea-check size-5 accent-primario cursor-pointer">
-      <span class="tarea-texto flex-1 break-words group-data-[completada=true]:line-through group-data-[completada=true]:text-suave"></span>
-      <span class="tarea-prioridad text-xs font-bold uppercase px-2.5 py-0.5 rounded-full text-white data-[prioridad=alta]:bg-red-500 data-[prioridad=media]:bg-amber-500 data-[prioridad=baja]:bg-green-600"></span>
-      <button type="button" class="tarea-eliminar p-1 rounded-md opacity-60 hover:opacity-100 hover:bg-red-100 focus-visible:opacity-100 focus-visible:outline-3 focus-visible:outline-primario transition cursor-pointer">🗑️</button>
-    </li>
-  </template>
+    <footer class="footer">
+      <span id="counter"></span>
+      <button type="button" id="clearDone" class="link" hidden>Borrar completadas</button>
+    </footer>
+    <p class="hint">Doble clic sobre una tarea para editarla</p>
+  </main>
 
   <script src="app.js"></script>
 </body>
