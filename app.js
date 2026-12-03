@@ -9,7 +9,7 @@ const MAX_LENGTH = 120;
  * @property {number} id - Identificador único (timestamp).
  * @property {string} text - Texto de la tarea.
  * @property {boolean} done - Si está completada.
- * @property {number} createdAt - Fecha de creación en milisegundos.
+ * @property {string} createdAt - Fecha de creación en formato ISO.
  */
 
 /** Estado de la vista: filtro activo y texto de búsqueda. */
@@ -139,7 +139,7 @@ function addTask(text) {
   const error = validateTaskText(text, tasks);
   if (error) return error;
 
-  tasks.push({ id: Date.now(), text: text.trim(), done: false, createdAt: Date.now() });
+  tasks.push({ id: Date.now(), text: text.trim(), done: false, createdAt: new Date().toISOString() });
   saveTasks(tasks);
   return null;
 }
@@ -183,6 +183,21 @@ function clearDone() {
 
 /* ---------- Pintar ---------- */
 
+const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+/**
+ * Fecha corta ("3 dic 2026") solo si createdAt es una cadena de fecha válida.
+ * Las tareas antiguas guardan un número o no tienen el campo: en ese caso no hay fecha.
+ * @param {unknown} value
+ * @returns {string}
+ */
+function formatCreatedAt(value) {
+  if (typeof value !== 'string') return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return `${date.getDate()} ${MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+}
+
 /**
  * Crea el <li> de una tarea.
  * Uso textContent en vez de innerHTML para que no se pueda meter HTML en las tareas.
@@ -200,17 +215,29 @@ function createTaskElement(task) {
   checkbox.className = 'task__check';
   checkbox.setAttribute('aria-label', 'Marcar como completada');
 
+  const body = document.createElement('div');
+  body.className = 'task__body';
+
   const span = document.createElement('span');
   span.className = 'task__text';
   span.textContent = task.text;
   span.title = 'Doble clic para editar';
+  body.append(span);
+
+  const createdLabel = formatCreatedAt(task.createdAt);
+  if (createdLabel) {
+    const date = document.createElement('span');
+    date.className = 'task__date';
+    date.textContent = createdLabel;
+    body.append(date);
+  }
 
   const del = document.createElement('button');
   del.className = 'task__delete';
   del.textContent = '✕';
   del.setAttribute('aria-label', 'Borrar tarea');
 
-  li.append(checkbox, span, del);
+  li.append(checkbox, body, del);
   return li;
 }
 

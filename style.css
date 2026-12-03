@@ -72,8 +72,15 @@ button:hover { background: #1d4ed8; }
   padding: 10px 4px;
   border-bottom: 1px solid #f0f0f0;
 }
-.task__text { flex: 1; word-break: break-word; cursor: text; }
-.task__edit { flex: 1; }
+.task__body { flex: 1; min-width: 0; }
+.task__text { word-break: break-word; cursor: text; }
+.task__date {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+.task__edit { flex: 1; width: 100%; }
 .task--done .task__text { text-decoration: line-through; color: #9ca3af; }
 
 .task__delete {
