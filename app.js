@@ -22,6 +22,7 @@ const state = {
 const form = document.getElementById('taskForm');
 const input = document.getElementById('taskInput');
 const errorMsg = document.getElementById('errorMsg');
+const successMsg = document.getElementById('successMsg');
 const list = document.getElementById('taskList');
 const searchInput = document.getElementById('searchInput');
 const filterButtons = document.querySelectorAll('[data-filter]');
@@ -82,6 +83,19 @@ function validateTaskText(text, tasks, ignoreId = null) {
 function showError(message = '') {
   errorMsg.textContent = message;
   errorMsg.hidden = !message;
+}
+
+let successTimeout;
+
+/**
+ * Muestra el mensaje de confirmación durante dos segundos.
+ */
+function showAddedMessage() {
+  clearTimeout(successTimeout);
+  successMsg.hidden = false;
+  successTimeout = setTimeout(() => {
+    successMsg.hidden = true;
+  }, 2000);
 }
 
 /* ---------- Búsqueda y filtros ---------- */
@@ -324,6 +338,7 @@ form.addEventListener('submit', (e) => {
   }
   showError();
   input.value = '';
+  showAddedMessage();
   render();
 });
 

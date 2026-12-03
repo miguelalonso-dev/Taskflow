@@ -45,6 +45,12 @@ button:hover { background: #1d4ed8; }
   font-size: 0.9rem;
 }
 
+.success {
+  margin: 6px 0 0;
+  color: #16a34a;
+  font-size: 0.9rem;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
