@@ -1,18 +1,26 @@
-const { port } = require('./config/env'); // lo primero: la configuración
+const { port } = require('./config/env');
 const express = require('express');
 const cors = require('cors');
+const taskRoutes = require('./routes/task.routes');
 
 const app = express();
 
-// Middlewares globales (los "porteros")
-app.use(cors());          // permite peticiones desde tu frontend
-app.use(express.json());  // convierte el JSON que llega en req.body
+// Middlewares globales
+app.use(cors());
+app.use(express.json());
 
-// Ruta de prueba para ver que todo funciona
+// Ruta de prueba
 app.get('/api/v1/health', (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(port, () => {
+// Rutas de tareas
+app.use('/api/v1/tasks', taskRoutes);
+
+app.listen(port, (error) => {
+  if (error) {
+    console.error(`No se pudo arrancar el servidor en el puerto ${port}:`, error.message);
+    process.exit(1);
+  }
   console.log(`Servidor escuchando en http://localhost:${port}`);
 });
