@@ -1,0 +1,123 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "TaskFlow API",
+    "collectionId": "c9adc062-d409-431e-91f9-eaadbe73f2fa",
+    "dateExported": "2026-12-04T14:58:01.070Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "32a27002-e518-4612-b3ab-68c39dd9bec6",
+            "colId": "c9adc062-d409-431e-91f9-eaadbe73f2fa",
+            "containerId": "",
+            "name": "Listar tareas",
+            "url": "http://localhost:3000/api/v1/tasks",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-04T14:46:20.172Z",
+            "modified": "2026-12-04T14:46:20.172Z",
+            "headers": []
+        },
+        {
+            "_id": "e812abad-d4b5-4255-8bec-cb439d0d5f41",
+            "colId": "c9adc062-d409-431e-91f9-eaadbe73f2fa",
+            "containerId": "",
+            "name": "Crear tarea OK",
+            "url": "http://localhost:3000/api/v1/tasks",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-04T14:47:58.141Z",
+            "modified": "2026-12-04T14:47:58.141Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"titulo\":\"Comprar pan\",\"prioridad\":\"media\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "bb363e4e-3330-4f3e-a93e-8add57aa2e01",
+            "colId": "c9adc062-d409-431e-91f9-eaadbe73f2fa",
+            "containerId": "",
+            "name": "Crear sin título",
+            "url": "http://localhost:3000/api/v1/tasks",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-04T14:51:03.836Z",
+            "modified": "2026-12-04T14:51:03.836Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"prioridad\":\"alta\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "23d7ae1c-9f71-4c90-9ac7-942a4f240c66",
+            "colId": "c9adc062-d409-431e-91f9-eaadbe73f2fa",
+            "containerId": "",
+            "name": "Prioridad inválida",
+            "url": "http://localhost:3000/api/v1/tasks",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-04T14:53:15.397Z",
+            "modified": "2026-12-04T14:53:15.397Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"titulo\":\"Hola mundo\",\"prioridad\":\"extrema\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "4422a9a6-f9a5-448c-a6e0-3aafaa3a2ead",
+            "colId": "c9adc062-d409-431e-91f9-eaadbe73f2fa",
+            "containerId": "",
+            "name": "Completar tarea",
+            "url": "http://localhost:3000/api/v1/tasks/e989ac5d-7892-4a46-b438-8067dfc062d7",
+            "method": "PATCH",
+            "sortNum": 70000,
+            "created": "2026-12-04T14:54:07.413Z",
+            "modified": "2026-12-04T14:54:07.413Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"completada\":true}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "9470fb12-21cf-416b-bb5d-0baf56ac9f23",
+            "colId": "c9adc062-d409-431e-91f9-eaadbe73f2fa",
+            "containerId": "",
+            "name": "Borrar inexistente",
+            "url": "http://localhost:3000/api/v1/tasks/no-existe",
+            "method": "DELETE",
+            "sortNum": 80000,
+            "created": "2026-12-04T14:54:50.528Z",
+            "modified": "2026-12-04T14:54:50.528Z",
+            "headers": []
+        },
+        {
+            "_id": "387c2ee5-0d84-45cb-a297-e4f7e2b987c4",
+            "colId": "c9adc062-d409-431e-91f9-eaadbe73f2fa",
+            "containerId": "",
+            "name": "Borrar tarea",
+            "url": "http://localhost:3000/api/v1/tasks/e989ac5d-7892-4a46-b438-8067dfc062d7",
+            "method": "DELETE",
+            "sortNum": 90000,
+            "created": "2026-12-04T14:55:35.530Z",
+            "modified": "2026-12-04T14:55:35.530Z",
+            "headers": []
+        }
+    ],
+    "ref": "P0-6qFH_OnHzQdYpBN2tLMlr0YZH6wY0anbK9hNb7eo273UFPeS030ndiUik0TCRNnsRmjoyKELGniKMxlwYOg"
+}
