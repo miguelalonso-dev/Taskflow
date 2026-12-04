@@ -1,6 +1,19 @@
 const taskService = require('../services/task.service');
 
 const PRIORIDADES = ['alta', 'media', 'baja'];
+const MIN_TITULO = 3;
+const MAX_TITULO = 120;
+
+// Devuelve un mensaje de error si el título no es válido, o null si lo es
+const validarTitulo = (titulo) => {
+  if (typeof titulo !== 'string' || titulo.trim().length < MIN_TITULO) {
+    return `El título es obligatorio y debe tener al menos ${MIN_TITULO} caracteres.`;
+  }
+  if (titulo.trim().length > MAX_TITULO) {
+    return `El título no puede tener más de ${MAX_TITULO} caracteres.`;
+  }
+  return null;
+};
 
 // GET /api/v1/tasks
 const obtenerTodas = (req, res) => {
@@ -11,8 +24,9 @@ const obtenerTodas = (req, res) => {
 const crearTarea = (req, res) => {
   const { titulo, prioridad = 'media' } = req.body ?? {};
 
-  if (typeof titulo !== 'string' || titulo.trim().length < 3) {
-    return res.status(400).json({ error: 'El título es obligatorio y debe tener al menos 3 caracteres.' });
+  const errorTitulo = validarTitulo(titulo);
+  if (errorTitulo) {
+    return res.status(400).json({ error: errorTitulo });
   }
   if (!PRIORIDADES.includes(prioridad)) {
     return res.status(400).json({ error: 'La prioridad debe ser alta, media o baja.' });
@@ -22,15 +36,31 @@ const crearTarea = (req, res) => {
   res.status(201).json(nueva);
 };
 
-// PATCH /api/v1/tasks/:id
+// PATCH /api/v1/tasks/:id  (se puede cambiar el título, el estado o ambos)
 const actualizarTarea = (req, res) => {
-  const { completada } = req.body ?? {};
+  const { titulo, completada } = req.body ?? {};
+  const cambios = {};
 
-  if (typeof completada !== 'boolean') {
-    return res.status(400).json({ error: 'El campo "completada" debe ser true o false.' });
+  if (titulo !== undefined) {
+    const errorTitulo = validarTitulo(titulo);
+    if (errorTitulo) {
+      return res.status(400).json({ error: errorTitulo });
+    }
+    cambios.titulo = titulo.trim();
   }
 
-  const tarea = taskService.actualizarTarea(req.params.id, { completada });
+  if (completada !== undefined) {
+    if (typeof completada !== 'boolean') {
+      return res.status(400).json({ error: 'El campo "completada" debe ser true o false.' });
+    }
+    cambios.completada = completada;
+  }
+
+  if (Object.keys(cambios).length === 0) {
+    return res.status(400).json({ error: 'Envía al menos "titulo" o "completada".' });
+  }
+
+  const tarea = taskService.actualizarTarea(req.params.id, cambios);
   res.status(200).json(tarea);
 };
 

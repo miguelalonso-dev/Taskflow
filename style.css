@@ -124,3 +124,7 @@ button:hover { background: #1d4ed8; }
   color: #9ca3af;
   text-align: center;
 }
+
+/* Estados de red */
+.empty--error { color: #c0392b; }
+.empty--loading { opacity: 0.7; }
